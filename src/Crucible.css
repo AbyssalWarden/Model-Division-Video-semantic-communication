@@ -1,0 +1,44 @@
+/* CSS for Crucible Header Icon */
+.header-crucible-icon,
+.header-slayer-icon {
+    height: 50px;
+    /* Fixed small height */
+    width: auto;
+    /* Maintain aspect ratio */
+    vertical-align: middle;
+    margin-left: 15px;
+    filter: drop-shadow(0 0 5px rgba(255, 50, 50, 0.6));
+    transition: all 0.3s ease;
+    object-fit: contain;
+    /* Ensure no stretching */
+}
+
+.header-crucible-icon {
+    transform: rotate(15deg);
+}
+
+.header-slayer-icon {
+    transform: scaleX(-1) rotate(0deg);
+    /* Face right */
+    margin-right: 15px;
+    /* Spacing for left side */
+    margin-left: 0;
+}
+
+.header-decoration.right:hover .header-crucible-icon {
+    transform: rotate(45deg) scale(1.1);
+    filter: drop-shadow(0 0 15px rgba(255, 50, 50, 0.9));
+    cursor: pointer;
+}
+
+.header-decoration.left:hover .header-slayer-icon {
+    transform: scaleX(-1) scale(1.1);
+    filter: drop-shadow(0 0 15px rgba(255, 50, 50, 0.9));
+    cursor: pointer;
+}
+
+.header-decoration.left,
+.header-decoration.right {
+    display: flex;
+    align-items: center;
+}

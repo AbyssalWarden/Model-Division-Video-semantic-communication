@@ -1,0 +1,638 @@
+.step-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+}
+
+.step-card {
+  background:
+    linear-gradient(rgba(10, 10, 10, 0.95), rgba(10, 10, 10, 0.95)),
+    linear-gradient(90deg, rgba(50, 50, 50, 0.3) 1px, transparent 1px),
+    linear-gradient(rgba(50, 50, 50, 0.3) 1px, transparent 1px);
+  background-size: 100% 100%, 30px 30px, 30px 30px;
+  border: 2px solid #333;
+  border-left: 5px solid var(--doom-red);
+  padding: 40px;
+  width: 95vw;
+  max-width: 1600px;
+  position: relative;
+  box-shadow: 0 0 30px rgba(206, 19, 19, 0.1);
+  clip-path: polygon(20px 0, 100% 0,
+      100% calc(100% - 20px),
+      calc(100% - 20px) 100%,
+      0 100%,
+      0 20px);
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: portal-wipe 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes portal-wipe {
+  0% {
+    clip-path: circle(0% at 50% 50%);
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  100% {
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.step3-card,
+.step4-card {
+  padding: 60px;
+  /* Increased padding only for Step 3 & 4 */
+}
+
+/* ... headers ... */
+
+.network-info {
+  margin-bottom: 40px;
+  /* Spacing for Step 4 */
+}
+
+.network-input-group {
+  margin-bottom: 20px;
+}
+
+/* Step 3 Spacing */
+.image-section.side-by-side {
+  display: flex;
+  gap: 40px;
+
+  /* Increased gap */
+  /* Energy Arc Animation */
+  .energy-arc-container {
+    width: 100%;
+    height: 20px;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  .energy-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .arc-path {
+    fill: none;
+    stroke: var(--argent-orange);
+    stroke-width: 2;
+    stroke-dasharray: 10, 5, 20, 10;
+    animation: arc-flow 0.5s linear infinite;
+    filter: drop-shadow(0 0 5px var(--doom-red));
+  }
+
+  .arc-path.secondary {
+    stroke: var(--doom-red);
+    stroke-width: 1;
+    animation: arc-flow 0.3s linear infinite reverse;
+    opacity: 0.7;
+  }
+
+  @keyframes arc-flow {
+    0% {
+      stroke-dashoffset: 0;
+    }
+
+    100% {
+      stroke-dashoffset: 100;
+    }
+  }
+
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.display-image,
+.display-video {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+  margin: 0 auto;
+}
+
+.image-box {
+  flex: 1;
+  min-width: 300px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid #444;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.crucible-charged-text {
+  font-family: var(--doom-font);
+  font-size: 1.5rem;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0 10px #f00, 0 0 20px #f00;
+  animation: pulse-red 2s infinite;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+@keyframes pulse-red {
+  0% {
+    text-shadow: 0 0 10px #f00;
+    opacity: 0.8;
+  }
+
+  50% {
+    text-shadow: 0 0 25px #f00, 0 0 10px #f00;
+    opacity: 1;
+  }
+
+  100% {
+    text-shadow: 0 0 10px #f00;
+    opacity: 0.8;
+  }
+}
+
+.info-label {
+  color: #444;
+  font-size: 0.7rem;
+}
+
+.info-value {
+  color: var(--argent-orange);
+}
+
+.dev-connection-panel {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--argent-green);
+  padding: 20px;
+  margin-top: 20px;
+  font-family: var(--terminal-font);
+}
+
+.dev-header {
+  color: var(--argent-green);
+  border-bottom: 1px solid var(--argent-green);
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.dev-log {
+  color: #aaa;
+  font-size: 0.8rem;
+  margin-bottom: 15px;
+}
+
+.dev-controls {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  margin-top: 15px;
+  border: 1px solid #444;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.status-badge.connected {
+  border-color: var(--argent-green);
+  color: var(--argent-green);
+  box-shadow: 0 0 5px var(--argent-green);
+}
+
+/* Step 4 Connect Button */
+.connect-button {
+  width: 100%;
+  padding: 25px;
+  background: linear-gradient(45deg, #a00, #500);
+  border: 2px solid var(--doom-red);
+  color: var(--uac-white);
+  font-family: var(--doom-font);
+  font-size: 2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  box-shadow: 0 0 15px rgba(160, 0, 0, 0.4);
+}
+
+.connect-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: skewX(-20deg);
+  transition: 0.5s;
+}
+
+.connect-button:hover {
+  background: linear-gradient(45deg, #c00, #700);
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+  transform: scale(1.02);
+  border-color: #fff;
+}
+
+.connect-button:hover::before {
+  left: 150%;
+}
+
+.connect-button.is-disabled {
+  background: #222;
+  border-color: #444;
+  color: #666;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.network-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #333;
+  margin-top: 10px;
+}
+
+.network-item {
+  padding: 8px;
+  border-bottom: 1px solid #222;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.network-item:hover {
+  background: #111;
+}
+
+.network-item.active {
+  background: rgba(206, 19, 19, 0.2);
+  border-left: 3px solid var(--doom-red);
+}
+
+.device-glyph {
+  margin-right: 10px;
+  color: var(--doom-red);
+}
+
+.network-details {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.network-name {
+  color: var(--uac-white);
+  font-weight: bold;
+}
+
+/* Step 1: Mode Select (Restored & Scaled Down) */
+.mode-selection {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.step1-card .step-title {
+  font-size: 3rem;
+}
+
+.step1-card .step-description {
+  margin-bottom: 40px;
+  font-size: 1.2rem;
+}
+
+.step1-card .mode-card {
+  padding: 30px;
+  width: 390px;
+}
+
+.step1-card .mode-holo {
+  height: 125px;
+}
+
+.step1-card .mode-icon svg {
+  width: 95px;
+  height: 95px;
+}
+
+.step1-card .mode-title {
+  font-size: 1.8rem;
+  margin: 12px 0;
+}
+
+.step1-card .mode-description {
+  font-size: 1rem;
+}
+
+.step1-card .pulse-label {
+  font-size: 0.8rem;
+  padding: 3px 10px;
+}
+
+/* Base Mode Card (Fallback) */
+.mode-card {
+  background: rgba(20, 20, 20, 0.6);
+  border: 1px solid #444;
+  padding: 30px;
+  width: 300px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mode-card:hover {
+  background: rgba(50, 10, 10, 0.8);
+  border-color: var(--doom-red);
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(206, 19, 19, 0.3);
+}
+
+.mode-card.selected {
+  background: rgba(80, 0, 0, 0.8);
+  border-color: var(--argent-orange);
+  box-shadow: 0 0 30px rgba(255, 102, 0, 0.4);
+}
+
+.mode-holo {
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.mode-icon svg {
+  width: 80px;
+  height: 80px;
+  fill: var(--uac-white);
+  filter: drop-shadow(0 0 5px var(--doom-red));
+}
+
+.mode-title {
+  color: var(--doom-red);
+  font-size: 1.5rem;
+  margin: 10px 0;
+  text-transform: uppercase;
+  font-family: var(--doom-font);
+}
+
+.mode-description {
+  font-size: 0.9rem;
+  color: #ccc;
+  font-family: var(--terminal-font);
+  line-height: 1.4;
+}
+
+.mode-spectrum {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+/* Step 2: Gore Key Interface (Polished) */
+.step2-card .step-title {
+  font-size: 3rem;
+  text-shadow: 0 0 20px rgba(206, 19, 19, 0.5);
+  margin-bottom: 10px;
+}
+
+.step2-card .step-description {
+  color: var(--argent-green);
+  font-family: var(--terminal-font);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+
+.step2-card .step-number {
+  font-family: var(--doom-font);
+  font-size: 1.5rem;
+  color: var(--doom-red);
+  border: 1px solid var(--doom-red);
+  display: inline-block;
+  padding: 5px 15px;
+  margin-bottom: 20px;
+  background: rgba(20, 0, 0, 0.5);
+  box-shadow: 0 0 10px rgba(206, 19, 19, 0.2);
+}
+
+.step2-card .image-upload-area {
+  background: rgba(10, 5, 5, 0.6);
+  border: 2px dashed #444;
+  border-radius: 4px;
+  padding: 60px;
+  width: 100%;
+  max-width: 700px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.step2-card .image-upload-area:hover {
+  border-color: var(--argent-orange);
+  background: rgba(20, 10, 0, 0.6);
+  box-shadow: inset 0 0 30px rgba(255, 102, 0, 0.1);
+}
+
+.step2-card .image-upload-area.dragging {
+  border-color: var(--doom-red);
+  border-style: solid;
+  background: rgba(30, 0, 0, 0.7);
+  box-shadow: 0 0 30px rgba(206, 19, 19, 0.3);
+}
+
+.step2-card .upload-icon-wrapper svg {
+  width: 80px;
+  height: 80px;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.step2-card .image-upload-area:hover .upload-icon-wrapper svg {
+  color: var(--argent-orange);
+  filter: drop-shadow(0 0 8px var(--argent-orange));
+}
+
+.step2-card .upload-text {
+  font-family: var(--doom-font);
+  font-size: 1.8rem;
+  color: var(--uac-white);
+  margin-top: 20px;
+  text-transform: uppercase;
+}
+
+.step2-card .upload-hint {
+  font-family: var(--terminal-font);
+  color: var(--argent-green);
+  font-size: 0.9rem;
+  margin-top: 10px;
+  opacity: 0.8;
+  letter-spacing: 2px;
+}
+
+.step2-card .upload-note {
+  margin-top: 20px;
+  color: #888;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Step 3: Comparison Controls (Polished) */
+.comparison-mode-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #333;
+}
+
+.mode-button {
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid #555;
+  color: #888;
+  padding: 10px 20px;
+  font-family: var(--terminal-font);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.mode-button:hover:not(:disabled) {
+  background: rgba(50, 50, 50, 0.9);
+  color: #fff;
+  border-color: #888;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.mode-button.active {
+  background: rgba(50, 10, 10, 0.9);
+  border-color: var(--uac-blue);
+  color: var(--uac-white);
+  box-shadow: 0 0 15px rgba(0, 153, 255, 0.3);
+  text-shadow: 0 0 5px var(--uac-blue);
+}
+
+.mode-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  border-color: #222;
+}
+
+/* Step 3: Activate Crucible Button (Polished) */
+.send-button {
+  background: linear-gradient(180deg, rgba(200, 0, 0, 0.8) 0%, rgba(100, 0, 0, 0.9) 100%);
+  border: 2px solid var(--doom-red);
+  color: #fff;
+  padding: 20px 40px;
+  font-family: var(--doom-font);
+  font-size: 2rem;
+  cursor: pointer;
+  margin-top: 30px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 20px rgba(206, 19, 19, 0.4);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  width: 100%;
+  max-width: 600px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.send-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: 0.5s;
+}
+
+.send-button:hover {
+  background: linear-gradient(180deg, rgba(230, 20, 20, 0.9) 0%, rgba(150, 0, 0, 1) 100%);
+  transform: scale(1.02);
+  box-shadow: 0 0 40px rgba(206, 19, 19, 0.8);
+  border-color: #ff3333;
+}
+
+.send-button:hover::before {
+  left: 100%;
+}
+
+.send-button:disabled {
+  background: #333;
+  border-color: #555;
+  color: #888;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Network Panel & Status */
+.connection-status-display {
+  position: relative;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid #444;
+  margin-bottom: 20px;
+  padding: 20px;
+  overflow: hidden;
+  /* Contain the arc */
+}
+
+.status-overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--uac-white);
+  font-family: var(--terminal-font);
+  background: rgba(0, 0, 0, 0.7);
+  padding: 5px 10px;
+  border: 1px solid var(--doom-red);
+  z-index: 10;
+  text-shadow: 0 0 5px var(--doom-red);
+  white-space: nowrap;
+}

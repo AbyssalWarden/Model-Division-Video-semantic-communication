@@ -1,0 +1,80 @@
+/* CRT Overlay Styles */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9998;
+    /* Below Splash Screen (9999) but above everything else */
+    pointer-events: none;
+    overflow: hidden;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+            rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    /* Scanline spacing */
+    animation: scanline-move 10s linear infinite;
+}
+
+/* Chromatic Aberration / RGB Split */
+.crt-overlay::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+            rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 2px;
+    z-index: 2;
+    animation: flicker 0.15s infinite;
+    opacity: 0.1;
+}
+
+/* Vignette & Dirt/Grunge */
+.crt-overlay::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    /* 
+       Radial gradient for vignette + 
+       SVG noise for "dirt" texture
+    */
+    background:
+        radial-gradient(circle, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.6) 100%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    z-index: 2;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    /* Helps the dirt blend into the background */
+}
+
+@keyframes scanline-move {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 0 100%;
+    }
+}
+
+@keyframes flicker {
+    0% {
+        opacity: 0.08;
+    }
+
+    50% {
+        opacity: 0.12;
+    }
+
+    100% {
+        opacity: 0.08;
+    }
+}

@@ -1,0 +1,116 @@
+/* Haptic Shake Effects */
+.shake-hard {
+    animation: shake-hard 0.2s cubic-bezier(.36, .07, .19, .97) both infinite;
+}
+
+.shake-mild {
+    animation: shake-mild 0.3s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+@keyframes shake-hard {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    10% {
+        transform: translate(-2px, -2px);
+    }
+
+    20% {
+        transform: translate(2px, 2px);
+    }
+
+    30% {
+        transform: translate(-2px, 2px);
+    }
+
+    40% {
+        transform: translate(2px, -2px);
+    }
+
+    50% {
+        transform: translate(-2px, -2px);
+    }
+
+    60% {
+        transform: translate(2px, 2px);
+    }
+
+    70% {
+        transform: translate(-2px, 2px);
+    }
+
+    80% {
+        transform: translate(2px, -2px);
+    }
+
+    90% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes shake-mild {
+
+    10%,
+    90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+
+    20%,
+    80% {
+        transform: translate3d(2px, 0, 0);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-2px, 0, 0);
+    }
+
+    40%,
+    60% {
+        transform: translate3d(2px, 0, 0);
+    }
+}
+
+/* Charge Button Styles */
+.charge-btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.1s ease;
+}
+
+.charge-btn:active {
+    transform: scale(0.98);
+}
+
+.charge-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    width: 0%;
+    pointer-events: none;
+    transition: width 0.1s linear;
+    /* Smooth fill */
+    z-index: 1;
+}
+
+.charge-btn.charging .charge-fill {
+    background: rgba(206, 19, 19, 0.5);
+    /* Doom Red fill */
+    transition: none;
+    /* Controlled by JS or CSS animation? using JS for precise timing */
+}
+
+/* Magnetic Button Wrapper */
+.magnetic-wrap {
+    display: inline-block;
+    transition: transform 0.1s ease-out;
+    will-change: transform;
+}

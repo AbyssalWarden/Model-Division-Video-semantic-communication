@@ -1,0 +1,78 @@
+.radar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.radar-canvas {
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 50%;
+    margin-bottom: 20px;
+    max-width: 100%;
+    height: auto;
+}
+
+.scanning-status {
+    color: #2196F3;
+    font-size: 14px;
+    margin-top: 10px;
+    animation: pulse 1.5s infinite;
+}
+
+.senders-list {
+    margin-top: 20px;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.senders-list h3 {
+    margin: 0 0 10px 0;
+    color: #2196F3;
+}
+
+.senders-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.senders-list li {
+    padding: 8px;
+    margin: 5px 0;
+    background: rgba(33, 150, 243, 0.1);
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.senders-list li:hover {
+    background: rgba(33, 150, 243, 0.2);
+}
+
+.radar-tooltip {
+    position: absolute;
+    background: rgba(0,0,0,0.85);
+    color: #fff;
+    padding: 8px 10px;
+    border-radius: 6px;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    min-width: 120px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    font-size: 13px;
+    z-index: 30;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}

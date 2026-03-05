@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+  --stand-gold: #D4AF37;
+  --stand-purple: #4B0082;
+  --stand-pink: #FF1493;
+  --stand-teal: #40E0D0;
+  --stand-dark: #0f0a1e;
+  --checker-dark: #1a1a1a;
+  --checker-light: #2e2e2e;
+  --zipper-silver: #C0C0C0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--stand-dark);
+  background-image: 
+    linear-gradient(45deg, var(--checker-dark) 25%, transparent 25%), 
+    linear-gradient(-45deg, var(--checker-dark) 25%, transparent 25%), 
+    linear-gradient(45deg, transparent 75%, var(--checker-dark) 75%), 
+    linear-gradient(-45deg, transparent 75%, var(--checker-dark) 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: white;
+}
+
+code {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+h1, h2, h3, .app-title, .panel-title {
+  font-family: 'Cinzel', serif;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
